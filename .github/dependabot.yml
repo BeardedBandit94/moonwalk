@@ -5,6 +5,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       # The AWS SDK releases its modules together and often.
       aws-sdk:
@@ -19,14 +21,20 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
 
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
 
   # The browser test's one dependency.
   - package-ecosystem: npm
     directory: /e2e
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
