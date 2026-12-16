@@ -18,7 +18,45 @@ Or with Go 1.25 or later:
 go install github.com/BeardedBandit94/moonwalk/cmd/moonwalk@latest
 ```
 
-Or as a container image, built from a checkout:
+### Release archives
+
+Download the archive for your operating system and CPU architecture from the
+[latest GitHub release](https://github.com/BeardedBandit94/moonwalk/releases/latest).
+Download the matching `moonwalk_<version>_checksums.txt` file from the same
+release into the same directory.
+
+For example, on Linux x86-64, verify and extract the binary from version
+0.2.0 as follows. Substitute the version and filename you downloaded:
+
+```bash
+archive=moonwalk_0.2.0_linux_amd64.tar.gz
+checksums=moonwalk_0.2.0_checksums.txt
+awk -v file="$archive" '$2 == file { print }' "$checksums" | sha256sum -c - &&
+  tar -xzf "$archive" moonwalk &&
+  ./moonwalk version
+```
+
+This checks only the archive you downloaded, not every asset in the checksum
+file. On macOS, choose a `darwin` archive (`arm64` for Apple silicon, `amd64`
+for Intel) and use `shasum -a 256 -c -` instead of `sha256sum -c -`.
+On Windows, use `Get-FileHash -Algorithm SHA256` on the downloaded `.zip` and
+compare the hash with the line for that exact filename before extracting
+`moonwalk.exe`.
+
+### Container image
+
+Run the published image without building from a checkout:
+
+```bash
+docker run --rm ghcr.io/beardedbandit94/moonwalk:latest version
+```
+
+To pin a release, use its numeric tag without the leading `v`, for example
+`ghcr.io/beardedbandit94/moonwalk:0.2.0`. To run the published image with the
+explorer, use the same arguments as in the example below, replacing the
+local image name `moonwalk` with the published image reference.
+
+To build a local image from a checkout instead:
 
 ```bash
 docker build -t moonwalk .
